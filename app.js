@@ -60,6 +60,63 @@ map.on("mousemove", ({ latlng }) => {
   coordinates.textContent = `${latlng.lat.toFixed(5)}° N, ${latlng.lng.toFixed(5)}° E`;
 });
 
+map.on("contextmenu", ({ latlng }) => {
+  const coordinateText = `${latlng.lat.toFixed(6)}, ${latlng.lng.toFixed(6)}`;
+  const menu = document.createElement("div");
+  const value = document.createElement("code");
+  const copyButton = document.createElement("button");
+  const status = document.createElement("span");
+
+  menu.className = "coordinate-menu";
+  value.className = "coordinate-menu-value";
+  value.textContent = coordinateText;
+  copyButton.className = "coordinate-copy-button";
+  copyButton.type = "button";
+  copyButton.textContent = "Copy coordinates";
+  status.className = "coordinate-copy-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+
+  copyButton.addEventListener("click", async () => {
+    try {
+      await copyText(coordinateText);
+      copyButton.textContent = "Copied!";
+      status.textContent = `${coordinateText} copied to clipboard`;
+    } catch (error) {
+      copyButton.textContent = "Copy failed";
+      status.textContent = "Select the coordinates above and copy them manually";
+      console.error("Could not copy coordinates:", error);
+    }
+  });
+
+  menu.append(value, copyButton, status);
+  L.popup({ closeButton: true, className: "coordinate-popup" })
+    .setLatLng(latlng)
+    .setContent(menu)
+    .openOn(map);
+});
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  document.body.appendChild(textArea);
+  textArea.select();
+  const copied = document.execCommand("copy");
+  textArea.remove();
+
+  if (!copied) {
+    throw new Error("Clipboard copy was rejected");
+  }
+}
+
 opacityInput.addEventListener("input", () => {
   const opacity = Number(opacityInput.value) / 100;
   opacityValue.value = `${opacityInput.value}%`;

@@ -156,6 +156,52 @@ output {
   pointer-events: none;
 }
 
+.coordinate-menu {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 12.5rem;
+}
+
+.coordinate-menu-value {
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.3rem;
+  color: #17231d;
+  background: #edf3ef;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  user-select: all;
+}
+
+.coordinate-copy-button {
+  padding: 0.5rem 0.7rem;
+  border: 0;
+  border-radius: 0.35rem;
+  color: #fff;
+  background: #246746;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.coordinate-copy-button:hover,
+.coordinate-copy-button:focus-visible {
+  background: #173c2c;
+}
+
+.coordinate-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.coordinate-popup .leaflet-popup-content {
+  margin: 0.85rem;
+}
+
 .map-tools {
   display: flex;
   flex-direction: row;

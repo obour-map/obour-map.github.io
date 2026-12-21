@@ -52,3 +52,5 @@ has already cached them.
 - Tap the **ruler** to start the same metric measurement tool used by the
   UnderCover project. Tap points to trace a route, then double-tap the final
   point to finish. Tap the ruler again to leave measurement mode.
+- Right-click the map, or long-press it on a phone, to open a menu that copies
+  the selected location as `latitude, longitude`.
